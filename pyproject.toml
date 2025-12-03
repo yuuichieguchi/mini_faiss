@@ -1,33 +1,43 @@
 [build-system]
-requires = ["scikit-build-core", "pybind11"]
+requires = ["scikit-build-core>=0.8", "pybind11>=2.6.0,<2.12"]
 build-backend = "scikit_build_core.build"
 
 [project]
 name = "mini-faiss"
-version = "0.1.0"
-description = "A minimal, easy-to-understand FAISS-like library for vector similarity search"
+version = "1.0.0"
+description = "A minimal, easy-to-understand FAISS-like library for vector similarity search with SIMD acceleration"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [
-    {name = "Your Name", email = "your.email@example.com"}
+    {name = "mini-faiss contributors"}
 ]
-keywords = ["faiss", "similarity-search", "vector-search", "simd"]
+keywords = ["faiss", "similarity-search", "vector-search", "simd", "dense-retrieval", "embeddings"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: C++",
     "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
 dependencies = [
     "numpy>=1.20.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/yuuichieguchi/mini_faiss"
+Documentation = "https://github.com/yuuichieguchi/mini_faiss#readme"
+"Issue Tracker" = "https://github.com/yuuichieguchi/mini_faiss/issues"
 
 [project.optional-dependencies]
 dev = [

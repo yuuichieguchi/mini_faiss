@@ -2,6 +2,8 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/numpy.h>
 #include <stdexcept>
+#include <cstring>
+#include <vector>
 
 namespace py = pybind11;
 using namespace mini_faiss;
@@ -131,16 +133,22 @@ PYBIND11_MODULE(_core, m) {
             auto buf = xq.request();
 
             // Allocate output arrays
-            py::array_t<float> distances({nq, k});
-            py::array_t<int64_t> indices({nq, k});
+            std::vector<float> distances_vec(nq * k);
+            std::vector<int64_t> indices_vec(nq * k);
+
+            // Perform search
+            self.search(static_cast<const float*>(buf.ptr), nq, k,
+                       distances_vec.data(), indices_vec.data());
+
+            // Convert to NumPy arrays
+            py::array_t<float> distances(std::vector<ssize_t>{nq, k});
+            py::array_t<int64_t> indices(std::vector<ssize_t>{nq, k});
 
             auto dist_buf = distances.request();
             auto idx_buf = indices.request();
 
-            // Perform search
-            self.search(static_cast<const float*>(buf.ptr), nq, k,
-                       static_cast<float*>(dist_buf.ptr),
-                       static_cast<int64_t*>(idx_buf.ptr));
+            std::memcpy(dist_buf.ptr, distances_vec.data(), distances_vec.size() * sizeof(float));
+            std::memcpy(idx_buf.ptr, indices_vec.data(), indices_vec.size() * sizeof(int64_t));
 
             return py::make_tuple(distances, indices);
         }, py::arg("xq"), py::arg("k"), "Search for top-k nearest neighbors")
@@ -184,16 +192,22 @@ PYBIND11_MODULE(_core, m) {
             auto buf = xq.request();
 
             // Allocate output arrays
-            py::array_t<float> distances({nq, k});
-            py::array_t<int64_t> indices({nq, k});
+            std::vector<float> distances_vec(nq * k);
+            std::vector<int64_t> indices_vec(nq * k);
+
+            // Perform search
+            self.search(static_cast<const float*>(buf.ptr), nq, k,
+                       distances_vec.data(), indices_vec.data());
+
+            // Convert to NumPy arrays
+            py::array_t<float> distances(std::vector<ssize_t>{nq, k});
+            py::array_t<int64_t> indices(std::vector<ssize_t>{nq, k});
 
             auto dist_buf = distances.request();
             auto idx_buf = indices.request();
 
-            // Perform search
-            self.search(static_cast<const float*>(buf.ptr), nq, k,
-                       static_cast<float*>(dist_buf.ptr),
-                       static_cast<int64_t*>(idx_buf.ptr));
+            std::memcpy(dist_buf.ptr, distances_vec.data(), distances_vec.size() * sizeof(float));
+            std::memcpy(idx_buf.ptr, indices_vec.data(), indices_vec.size() * sizeof(int64_t));
 
             return py::make_tuple(distances, indices);
         }, py::arg("xq"), py::arg("k"), "Search for top-k nearest neighbors")

@@ -21,8 +21,8 @@ Example:
     >>> print(distances.shape, indices.shape)  # (5, 10), (5, 10)
 """
 
-__version__ = "0.1.0"
-__author__ = "Your Name"
+__version__ = "1.0.0"
+__author__ = "mini-faiss contributors"
 
 from ._core import IndexFlatL2, IndexFlatIP
 
