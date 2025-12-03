@@ -1,0 +1,115 @@
+# ==================== Build Artifacts ====================
+build/
+dist/
+*.egg-info/
+*.egg/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.dll
+*.dylib
+*.o
+*.a
+*.lib
+
+# ==================== CMake ====================
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+CTestTestfile.cmake
+DartConfiguration.tcl
+
+# ==================== Python Virtual Environments ====================
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.pip-cache/
+
+# ==================== IDE & Editor ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.LSOverride
+*.sublime-project
+*.sublime-workspace
+.netrwhist
+tags
+.vim/
+
+# ==================== Testing & Coverage ====================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+*.cover
+.nose*
+
+# ==================== Compiled Extensions ====================
+*.so
+*.dylib
+*.dll
+*.pyd
+*.exe
+*.out
+*.lib
+
+# ==================== Temporary & System Files ====================
+*.swp
+*.swo
+*~
+.#*
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.backup
+*.log
+.env
+.env.local
+.env.*.local
+
+# ==================== IDE Specific ====================
+.vscode/
+.idea/
+*.code-workspace
+.classpath
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ==================== macOS ====================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ==================== Windows ====================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==================== Miscellaneous ====================
+.clang-format.yaml
+.vscode-settings.json
+*.orig
+*.rej
+*.patch
